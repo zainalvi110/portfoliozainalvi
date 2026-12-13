@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { MapPin, Zap, Award, Coffee } from 'lucide-react';
- 
+
 function useReveal() {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
@@ -14,7 +14,7 @@ function useReveal() {
   }, []);
   return { ref, visible };
 }
- 
+
 function Counter({ to, suffix = '', start }: { to: number; suffix?: string; start: boolean }) {
   const [val, setVal] = useState(0);
   useEffect(() => {
@@ -31,10 +31,10 @@ function Counter({ to, suffix = '', start }: { to: number; suffix?: string; star
   }, [start, to]);
   return <span>{val}{suffix}</span>;
 }
- 
+
 export default function About() {
   const { ref, visible } = useReveal();
- 
+
   return (
     <section className="py-20 lg:py-28">
       <div className="section-divider mb-20 lg:mb-28" />
@@ -47,7 +47,7 @@ export default function About() {
           <span className="h-px w-8 bg-cyan-400/50" />
           <span className="font-mono text-xs text-cyan-400/70 tracking-widest uppercase">About</span>
         </div>
- 
+
         {/* Bento grid */}
         <div className="grid grid-cols-2 lg:grid-cols-4 grid-rows-auto gap-4">
           {/* Bio — wide */}
@@ -63,9 +63,9 @@ export default function About() {
                 and pipelines that don't page you at 3am.
               </p>
             </div>
- 
+
             <div className="flex flex-wrap gap-2">
-              {['Data Engineering', 'AI Engineering', 'Analytics Eng'].map((role) => (
+              {['Data Engineering', 'AI Engineering', 'Analytics & Automation'].map((role) => (
                 <span
                   key={role}
                   className="px-3 py-1.5 rounded-full border border-cyan-400/20 text-cyan-400/70 text-xs font-mono"
@@ -75,7 +75,7 @@ export default function About() {
               ))}
             </div>
           </div>
- 
+
           {/* Years */}
           <div className="glass bento p-6 border border-white/7 flex flex-col justify-between">
             <Award size={18} className="text-cyan-400/60" />
@@ -86,7 +86,7 @@ export default function About() {
               <div className="text-white/35 text-sm font-mono mt-1">years of experience</div>
             </div>
           </div>
- 
+
           {/* Pipelines shipped */}
           <div className="glass bento p-6 border border-white/7 flex flex-col justify-between">
             <Zap size={18} className="text-blue-400/60" />
@@ -97,17 +97,17 @@ export default function About() {
               <div className="text-white/35 text-sm font-mono mt-1">pipelines shipped</div>
             </div>
           </div>
- 
+
           {/* Location */}
           <div className="glass bento p-6 border border-white/7 flex flex-col justify-between">
             <MapPin size={18} className="text-red-400/60" />
             <div>
               <div className="text-xl font-bold text-white">Karachi</div>
               <div className="text-white/35 text-sm font-mono mt-1">Pakistan · UTC+5</div>
-              <div className="mt-3 text-xs text-white/25 font-mono">Remote · Europe OK</div>
+              <div className="mt-3 text-xs text-white/25 font-mono">Open to remote</div>
             </div>
           </div>
- 
+
           {/* Fun fact */}
           <div className="glass bento p-6 border border-white/7 flex flex-col justify-between">
             <Coffee size={18} className="text-amber-400/60" />
@@ -123,4 +123,3 @@ export default function About() {
     </section>
   );
 }
- 

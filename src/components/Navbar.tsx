@@ -43,7 +43,7 @@ export default function Navbar() {
               <span className="font-mono text-xs font-semibold text-cyan-400">ZA</span>
             </div>
             <span className="hidden sm:block text-white/40 text-xs font-mono tracking-widest uppercase group-hover:text-white/70 transition-colors">
-              zainalvi.tech
+              zain.alvi
             </span>
           </a>
 

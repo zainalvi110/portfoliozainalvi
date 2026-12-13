@@ -5,7 +5,7 @@ const roles = [
   'Data Engineer',
   'Pipeline Architect',
   'AI Engineer',
-  'Analytics Builder',
+  'Analytics & Automation Engineer',
 ];
 
 function PipelineSVG() {
@@ -127,7 +127,7 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative min-h-screen flex flex-col justify-center pt-24 pb-32 lg:pb-16 overflow-hidden">
+    <section className="relative min-h-screen flex flex-col justify-center pt-24 pb-16 overflow-hidden">
       {/* Ambient glows */}
       <div className="pointer-events-none absolute top-20 left-0 w-[500px] h-[500px] bg-cyan-500/6 rounded-full blur-[120px]" />
       <div className="pointer-events-none absolute bottom-0 right-0 w-[400px] h-[400px] bg-blue-600/6 rounded-full blur-[120px]" />
@@ -154,7 +154,7 @@ export default function Hero() {
             <div>
               <h1 className="font-bold leading-[0.95] tracking-tight">
                 <span className="block text-6xl md:text-7xl lg:text-8xl text-white">Zain Ul</span>
-                <span className="block text-6xl md:text-7xl lg:text-8xl text-gradient">Abdeen Alvi</span>
+                <span className="block glitch text-6xl md:text-7xl lg:text-8xl text-gradient" data-text="Abdeen Alvi">Abdeen Alvi</span>
               </h1>
             </div>
 
@@ -165,8 +165,8 @@ export default function Hero() {
             </div>
 
             <p className="text-white/45 text-lg leading-relaxed max-w-lg">
-              Architecting end-to-end data pipelines that move millions of events from raw chaos to
-              production-grade insights — Kafka, Databricks, Spark, and beyond.
+              Data Analytics & Automation Engineer at UBL, turning manual banking processes into automated
+              pipelines, MIS reports, and Power BI dashboards — with Kafka, Databricks, and Spark behind it.
             </p>
 
             <div className="flex items-center gap-2 text-sm text-white/30">
@@ -208,7 +208,7 @@ export default function Hero() {
 
           {/* Right — Photo */}
           <div
-            className="flex items-center justify-center"
+            className="hidden lg:flex items-center justify-center"
             onMouseMove={handleMouseMove}
             onMouseLeave={() => setTilt({ x: 0, y: 0 })}
           >
@@ -222,9 +222,9 @@ export default function Hero() {
               {/* Glow behind photo */}
               <div className="absolute inset-0 rounded-3xl bg-cyan-400/10 blur-2xl scale-110 pointer-events-none" />
 
-              {/* Photo frame - responsive sizing */}
+              {/* Photo frame */}
               <div
-                className="relative w-[240px] h-[300px] md:w-[280px] md:h-[350px] lg:w-[320px] lg:h-[400px] rounded-3xl overflow-hidden border border-cyan-400/20"
+                className="relative w-[320px] h-[400px] rounded-3xl overflow-hidden border border-cyan-400/20"
                 style={{ boxShadow: '0 0 60px rgba(34,211,238,0.12), 0 0 120px rgba(34,211,238,0.05)' }}
               >
                 {/* Corner accents */}
@@ -275,8 +275,8 @@ export default function Hero() {
                 <div className="flex items-center gap-2">
                   <Zap size={12} className="text-blue-400" />
                   <div>
-                    <div className="text-lg font-bold text-white leading-none glow-pop">8<span className="text-blue-400">+</span></div>
-                    <div className="text-[10px] text-white/40 font-mono">projects built</div>
+                    <div className="text-lg font-bold text-white leading-none glow-pop">12<span className="text-blue-400">+</span></div>
+                    <div className="text-[10px] text-white/40 font-mono">pipelines shipped</div>
                   </div>
                 </div>
               </div>

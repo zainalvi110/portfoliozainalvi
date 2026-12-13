@@ -19,6 +19,22 @@ const projects = [
     accent: '#22d3ee',
   },
   {
+    id: 'p1b',
+    title: 'Real-Time Fraud Detection Lakehouse',
+    subtitle: 'Databricks · Kafka · Lakeflow',
+    desc: 'Architected an end-to-end real-time fraud detection system on Databricks, ingesting 10,000+ streaming events per second via Apache Kafka and joining static PostgreSQL records through Lakeflow Connect. Stream-stream and stream-static joins run in Lakeflow Spark Declarative Pipelines across a Bronze/Silver/Gold medallion on Delta Lake, with Lakeflow Jobs and Unity Catalog powering real-time fraud alerts and live BI dashboards.',
+    stats: [
+      { val: '10k+', label: 'events/sec' },
+      { val: 'Real-time', label: 'fraud alerts' },
+      { val: '3-layer', label: 'medallion' },
+    ],
+    tech: ['Databricks', 'Apache Kafka', 'Spark Streaming', 'PostgreSQL', 'Delta Lake', 'Unity Catalog', 'Lakeflow'],
+    size: 'featured',
+    gradient: 'from-rose-950/60 via-[#020408] to-[#020408]',
+    border: 'border-rose-500/15',
+    accent: '#fb7185',
+  },
+  {
     id: 'p2',
     title: 'Telematics Data Lake Pipeline',
     subtitle: 'Real-Time Streaming · AWS Kinesis',
@@ -89,7 +105,7 @@ export default function Projects() {
             rel="noopener noreferrer"
             className="group flex items-center gap-1.5 text-white/30 hover:text-white/70 text-sm transition-colors"
           >
-            <Github size={18} />
+            <Github size={14} />
             GitHub
             <ArrowUpRight size={11} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </a>

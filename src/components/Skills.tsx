@@ -46,6 +46,19 @@ const categories = [
       { name: 'Elasticsearch', level: 4 },
       { name: 'SQL Server', level: 5 },
       { name: 'MySQL', level: 5 },
+      { name: 'Oracle', level: 5 },
+    ],
+  },
+  {
+    name: 'Analytics & Automation',
+    color: '#fbbf24',
+    items: [
+      { name: 'Power BI', level: 5 },
+      { name: 'MIS Reporting', level: 5 },
+      { name: 'KPI Dashboards', level: 5 },
+      { name: 'Kibana', level: 4 },
+      { name: 'Process Automation', level: 5 },
+      { name: 'Workflow Optimization', level: 5 },
     ],
   },
 ];
@@ -54,7 +67,7 @@ const marqueeItems = [
   'Apache Spark', 'Kafka', 'Airflow', 'Prefect', 'Snowflake', 'BigQuery',
   'Python', 'PySpark', 'AWS', 'GCP', 'Azure', 'Delta Lake',
   'Databricks', 'MongoDB Atlas', 'Elasticsearch', 'SQL Server', 'Docker', 'Kibana',
-  'Delta Live Tables', 'Unity Catalog', 'scikit-learn', 'TensorFlow', 'Kinesis', 'Looker',
+  'Delta Live Tables', 'Unity Catalog', 'scikit-learn', 'TensorFlow', 'Kinesis', 'Power BI', 'Oracle', 'Lakeflow',
 ];
 
 function useReveal(threshold = 0.1) {
@@ -112,7 +125,7 @@ export default function Skills() {
           </div>
 
           {/* Category grid */}
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-16 stagger">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-16 stagger">
             {categories.map((cat, ci) => (
               <div
                 key={cat.name}

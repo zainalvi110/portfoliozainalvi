@@ -1,11 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { Send, Github, Linkedin, Mail, CheckCircle } from 'lucide-react';
-import emailjs from '@emailjs/browser';
-
-// EmailJS credentials
-const EMAILJS_PUBLIC_KEY = 'ERxFkI4c2nRRV6la0';
-const EMAILJS_SERVICE_ID = 'service_8w2gkpr';
-const EMAILJS_TEMPLATE_ID = 'template_7ri8fet';
 
 function useReveal(threshold = 0.1) {
   const ref = useRef<HTMLDivElement>(null);
@@ -18,50 +12,21 @@ function useReveal(threshold = 0.1) {
     if (ref.current) obs.observe(ref.current);
     return () => obs.disconnect();
   }, [threshold]);
-  
-  // Initialize EmailJS
-  useEffect(() => {
-    emailjs.init(EMAILJS_PUBLIC_KEY);
-  }, []);
-  
   return { ref, visible };
 }
- 
+
 export default function Contact() {
   const { ref, visible } = useReveal();
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
-  const [error, setError] = useState('');
- 
-  const submit = async (e: React.FormEvent) => {
+
+  const submit = (e: React.FormEvent) => {
     e.preventDefault();
     setSending(true);
-    setError('');
-    
-    try {
-      // Send email via EmailJS
-      await emailjs.send(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_TEMPLATE_ID,
-        {
-          name: form.name,
-          email: form.email,
-          message: form.message,
-        },
-        EMAILJS_PUBLIC_KEY
-      );
-      
-      setSending(false);
-      setSent(true);
-      setForm({ name: '', email: '', message: '' });
-    } catch (err) {
-      console.error('Email send failed:', err);
-      setError('Failed to send message. Please try again.');
-      setSending(false);
-    }
+    setTimeout(() => { setSending(false); setSent(true); }, 1500);
   };
- 
+
   return (
     <section id="contact" className="py-20 lg:py-28">
       <div className="section-divider mb-20 lg:mb-28" />
@@ -74,7 +39,7 @@ export default function Contact() {
           <span className="h-px w-8 bg-cyan-400/50" />
           <span className="font-mono text-xs text-cyan-400/70 tracking-widest uppercase">Contact</span>
         </div>
- 
+
         <div className="grid lg:grid-cols-2 gap-16 items-start">
           {/* Left — large text CTA */}
           <div className="flex flex-col gap-8">
@@ -85,12 +50,12 @@ export default function Contact() {
               <br />
               <span className="text-white">great.</span>
             </h2>
- 
+
             <p className="text-white/40 text-lg leading-relaxed max-w-md">
               Open to Data Engineering and AI Engineering roles — in Pakistan or fully remote.
               Reply within 24 hrs.
             </p>
- 
+
             {/* Direct links */}
             <div className="flex flex-col gap-4">
               <a
@@ -102,7 +67,7 @@ export default function Contact() {
                 </div>
                 <span className="font-mono text-sm">zainalvi552@gmail.com</span>
               </a>
- 
+
               <a
                 href="tel:+923182733998"
                 className="group flex items-center gap-3 text-white/60 hover:text-white transition-colors"
@@ -113,7 +78,7 @@ export default function Contact() {
                 <span className="font-mono text-sm">+92 318 273 3998</span>
               </a>
             </div>
- 
+
             {/* Socials */}
             <div className="flex items-center gap-3 pt-2">
               {[
@@ -132,7 +97,7 @@ export default function Contact() {
                 </a>
               ))}
             </div>
- 
+
             {/* Open-to */}
             <div className="glass bento border border-white/7 p-5">
               <div className="flex items-center gap-2 mb-3">
@@ -151,7 +116,7 @@ export default function Contact() {
               </div>
             </div>
           </div>
- 
+
           {/* Right — form */}
           <div className="glass bento border border-white/7 p-8">
             {sent ? (
@@ -173,13 +138,7 @@ export default function Contact() {
             ) : (
               <form onSubmit={submit} className="flex flex-col gap-5">
                 <h3 className="text-lg font-semibold text-white">Send a message</h3>
-                
-                {error && (
-                  <div className="p-3 rounded-lg bg-red-400/10 border border-red-400/30 text-red-400 text-sm">
-                    {error}
-                  </div>
-                )}
- 
+
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block font-mono text-xs text-white/25 mb-2">Name</label>
@@ -189,7 +148,7 @@ export default function Contact() {
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
                       placeholder="Your name"
-                      className="w-full bg-black/30 border border-white/7 rounded-xl px-4 py-3 text-white text-sm placeholder-white/30 focus:outline-none focus:border-cyan-400/40 focus:bg-cyan-400/3 transition-all"
+                      className="w-full bg-white/3 border border-white/7 rounded-xl px-4 py-3 text-white text-sm placeholder-white/20 focus:outline-none focus:border-cyan-400/40 focus:bg-cyan-400/3 transition-all"
                     />
                   </div>
                   <div>
@@ -200,11 +159,11 @@ export default function Contact() {
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
                       placeholder="you@company.com"
-                      className="w-full bg-black/30 border border-white/7 rounded-xl px-4 py-3 text-white text-sm placeholder-white/30 focus:outline-none focus:border-cyan-400/40 focus:bg-cyan-400/3 transition-all"
+                      className="w-full bg-white/3 border border-white/7 rounded-xl px-4 py-3 text-white text-sm placeholder-white/20 focus:outline-none focus:border-cyan-400/40 focus:bg-cyan-400/3 transition-all"
                     />
                   </div>
                 </div>
- 
+
                 <div>
                   <label className="block font-mono text-xs text-white/25 mb-2">Message</label>
                   <textarea
@@ -213,10 +172,10 @@ export default function Contact() {
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
                     placeholder="Tell me about the role, project, or opportunity..."
-                    className="w-full bg-black/30 border border-white/7 rounded-xl px-4 py-3 text-white text-sm placeholder-white/30 focus:outline-none focus:border-cyan-400/40 focus:bg-black/50 transition-all resize-none"
+                    className="w-full bg-white/3 border border-white/7 rounded-xl px-4 py-3 text-white text-sm placeholder-white/20 focus:outline-none focus:border-cyan-400/40 focus:bg-cyan-400/3 transition-all resize-none"
                   />
                 </div>
- 
+
                 <button
                   type="submit"
                   disabled={sending}

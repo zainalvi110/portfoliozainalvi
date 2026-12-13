@@ -7,13 +7,20 @@ import Projects from '@/components/Projects';
 import Skills from '@/components/Skills';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
+import BootScreen from '@/components/BootScreen';
+import DataRain from '@/components/DataRain';
+import StatusBar from '@/components/StatusBar';
 
 export default function App() {
   return (
-    <div className="grain min-h-screen bg-[#020408] text-white">
+    <div className="grain min-h-screen text-white sm:pb-8">
+      <DataRain />
+      <div className="tech-grid" aria-hidden="true" />
+      <div className="crt-overlay" aria-hidden="true" />
+      <BootScreen />
       <CustomCursor />
       <Navbar />
-      <main>
+      <main className="relative z-10">
         <Hero />
         <About />
         <Experience />
@@ -22,6 +29,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <StatusBar />
     </div>
   );
 }

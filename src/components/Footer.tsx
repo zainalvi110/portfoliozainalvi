@@ -6,7 +6,7 @@ export default function Footer() {
           <div className="w-7 h-7 rounded-lg border border-cyan-400/30 flex items-center justify-center">
             <span className="font-mono text-xs font-semibold text-cyan-400">ZA</span>
           </div>
-          <span className="text-white/25 text-xs font-mono">zainalvi.tech</span>
+          <span className="text-white/25 text-xs font-mono">zain.alvi</span>
         </div>
 
         <p className="text-white/18 text-xs font-mono text-center">
